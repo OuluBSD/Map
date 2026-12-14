@@ -1,0 +1,113 @@
+# Map
+
+Overview of the public OuluBSD and OuluLinux repositories: what each one is, how they
+depend on each other, and where to start. The U++ (Ultimate++) code that used to live in
+one monolithic repository (`OuluBSD/ai-upp`) is now split into the repositories below,
+each compatible with upstream U++.
+
+AI agents: read [AGENTS.md](AGENTS.md). It is the single entry point; you do not need to
+be told about the other repositories separately.
+
+## Layers
+
+Lower layers never depend on higher ones. Within a layer, the order is roughly
+"more basic first".
+
+### 0. Toolchain
+
+| Repository | What it is |
+|---|---|
+| [UppBootstrap](https://github.com/OuluBSD/UppBootstrap) | Zero-dependency `umk` bootstrap: builds the U++ command-line builder and build methods from a plain C++ toolchain. |
+| [UppBuilder](https://github.com/OuluBSD/UppBuilder) | Meta-builder and `umk` driver: package redirection, file overlays and patches over pristine upstream U++; dependency analysis. `uppbuilder` builds every repository below. |
+| [UppOverlay](https://github.com/OuluBSD/UppOverlay) | Package overlay and profile registry with Portage-style metadata. |
+| [gentoo-overlay](https://github.com/OuluLinux/gentoo-overlay) | Gentoo overlay (`dev-cpp/upp` and related). |
+
+Upstream U++ itself is <https://github.com/ultimatepp/ultimatepp>.
+
+### 1. Foundation
+
+| Repository | What it is |
+|---|---|
+| [BazaarCore](https://github.com/OuluBSD/BazaarCore) | Pristine upstream U++ plus thin patches (`patches/*.patch`, staged by UppBuilder), `Core/Ext`, and foundation packages: Docking, Terminal, PtyProcess, PlotCtrl/PlotLib, Ftp, DropGrid, debuggers, TUI backend, VirtualGui, NetDpy, AMP, Manager, Turtle, Skylark. |
+
+### 2. Libraries
+
+| Repository | What it is |
+|---|---|
+| [VFS](https://github.com/OuluBSD/VFS) | Hierarchical virtual filesystem, typed node AST, workbench tree template. |
+| [SoftScript](https://github.com/OuluBSD/SoftScript) | Multi-language bytecode VM, Python/JS dialects, script runtime. |
+| [UppGeometry](https://github.com/OuluBSD/UppGeometry) | 3D math primitives, spatial trees, cameras, meshes, model pipelines. |
+| [SoftGraphics](https://github.com/OuluBSD/SoftGraphics) | CPU software rasterizer and virtual graphics device. |
+| [SoftPhys](https://github.com/OuluBSD/SoftPhys) | Software physics: cloth, particles, rigid bodies, joints. |
+| [SoftAudio](https://github.com/OuluBSD/SoftAudio) | Sound playback, physical-modeling synthesis, instruments, MIDI, sound controls. |
+| [SoftVideo](https://github.com/OuluBSD/SoftVideo) | Video playback, recording, capture and streaming pipelines, raster animation. |
+| [BasicHtmlRenderer](https://github.com/OuluBSD/BasicHtmlRenderer) | Native HTML/DOM rendering, virtual widgets, simulation bridge. |
+| [ArtificialIntelligence](https://github.com/OuluBSD/ArtificialIntelligence) | Classical AI: search, planners, reasoning engines. |
+| [SuperIntelligence](https://github.com/OuluBSD/SuperIntelligence) | LLM runtime, SweAgent, prompting chains, agent architectures. |
+| [ConvNetCpp](https://github.com/OuluLinux/ConvNetCpp) | ConvNetJS neural networks in U++. |
+| [Shaders](https://github.com/OuluBSD/Shaders) | Node-based shader pipelines, ShaderToy GLSL effects and browser. |
+| [ProtoVM](https://github.com/OuluBSD/ProtoVM) | Digital logic simulation. |
+| [SoftMiles](https://github.com/OuluLinux/SoftMiles) | Miles Sound System compatibility for Linux. |
+
+### 3. Engines, tools and applications
+
+| Repository | What it is |
+|---|---|
+| [Eon](https://github.com/OuluBSD/Eon) | ECS runtime, reactive dataflow engine, script DSL, visual node studio. |
+| [Scene3D](https://github.com/OuluBSD/Scene3D) | 3D scene graph, skeletal animation, map IO, modeling application. |
+| [Gubo](https://github.com/OuluBSD/Gubo) | Procedural voxel and block engine. |
+| [UppGame](https://github.com/OuluBSD/UppGame) | Game engines, platformers, launchers, adventure engine. |
+| [VisualScript](https://github.com/OuluBSD/VisualScript) | Visual form designer and script IDE studio. |
+| [UppDesktop](https://github.com/OuluBSD/UppDesktop) | Desktop suite: desktop models, backends, X11 manager, taskbar, file explorer. |
+| [IDE](https://github.com/OuluBSD/IDE) | Modular U++ development environment (DevEnv) built on BazaarCore. |
+| [SkylarkManager](https://github.com/OuluBSD/SkylarkManager) | Skylark web application and REST server for project/task management. |
+| [Aria](https://github.com/OuluBSD/Aria) | Browser automation, WebDriver and scraping suite. |
+| [AgentIPC](https://github.com/OuluLinux/AgentIPC) | Channel message board and mesh for AI agents across machines. |
+
+### Knowledge
+
+| Repository | What it is |
+|---|---|
+| [UppSkillz](https://github.com/OuluBSD/UppSkillz) | Curated, reviewed U++ and Skylark procedures (skills) for people and AI agents. |
+
+### Other public OuluLinux repositories
+
+| Repository | What it is |
+|---|---|
+| [FOG](https://github.com/OuluLinux/FOG) | Flexible Object Generator, fixed for modern compilers. |
+| [Arbase](https://github.com/OuluLinux/Arbase) | Rebasable fork of Ardour with an alternative arranger UI style. |
+
+### Legacy
+
+| Repository | Status |
+|---|---|
+| [ai-upp](https://github.com/OuluBSD/ai-upp) | The former monolith. Read-only source for extraction; nothing may depend on it. Extracted code records its origin in the target repository. |
+
+## Dependency outline
+
+```
+UppBootstrap <- UppBuilder <- BazaarCore <- (every library and application)
+
+BazaarCore <- VFS, SoftScript, BasicHtmlRenderer, SoftAudio, SoftVideo
+UppGeometry <- SoftGraphics, SoftPhys, Gubo, Scene3D
+SoftScript  <- VisualScript, Aria, ArtificialIntelligence
+VFS         <- SuperIntelligence, ArtificialIntelligence, UppDesktop
+SuperIntelligence <- IDE, SkylarkManager
+Eon <- SoftAudio, VFS, UppGeometry, Gubo, Scene3D, VisualScript (uses)
+UppGame <- Eon, Scene3D, SoftAudio, UppGeometry, VisualScript (uses)
+```
+
+Read `A <- B` as "B builds on A". The outline is derived from `.upp` `uses` entries and
+is approximate: some examples and tests reach across layers.
+
+## Local checkout layout
+
+Tools and documentation in these repositories assume:
+
+```
+~/upp                      upstream U++ checkout (pristine)
+~/OuluBSD/<repository>     OuluBSD repositories
+~/OuluLinux/<repository>   OuluLinux repositories
+```
+
+Paths inside repositories are relative; only these roots are conventional.
