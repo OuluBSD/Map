@@ -45,6 +45,7 @@ Upstream U++ itself is <https://github.com/ultimatepp/ultimatepp>.
 | [ArtificialIntelligence](https://github.com/OuluBSD/ArtificialIntelligence) | Classical AI: search, planners, reasoning engines. |
 | [SuperIntelligence](https://github.com/OuluBSD/SuperIntelligence) | LLM runtime, SweAgent, prompting chains, agent architectures. |
 | [ComputerVision](https://github.com/OuluBSD/ComputerVision) | Real-time computer vision and stereo camera calibration. |
+| [CardGameCore](https://github.com/OuluBSD/CardGameCore) | Generic card game engine: cards, game state, card rendering (being extracted from UppGame). |
 | [ConvNetCpp](https://github.com/OuluLinux/ConvNetCpp) | ConvNetJS neural networks in U++. |
 | [Shaders](https://github.com/OuluBSD/Shaders) | Node-based shader pipelines, ShaderToy GLSL effects and browser. |
 | [ProtoVM](https://github.com/OuluBSD/ProtoVM) | Digital logic simulation. |
@@ -95,7 +96,7 @@ SoftScript  <- VisualScript, Aria, ArtificialIntelligence
 VFS         <- SuperIntelligence, ArtificialIntelligence, UppDesktop
 SuperIntelligence <- IDE, SkylarkManager
 Eon <- SoftAudio, VFS, UppGeometry, Gubo, Scene3D, VisualScript (uses)
-UppGame <- Eon, Scene3D, SoftAudio, UppGeometry, VisualScript (uses)
+UppGame <- CardGameCore, Eon, Scene3D, SoftAudio, UppGeometry, VisualScript (uses)
 ```
 
 Read `A <- B` as "B builds on A". The outline is derived from `.upp` `uses` entries and
