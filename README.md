@@ -44,6 +44,7 @@ Upstream U++ itself is <https://github.com/ultimatepp/ultimatepp>.
 | [BasicHtmlRenderer](https://github.com/OuluBSD/BasicHtmlRenderer) | Native HTML/DOM rendering, virtual widgets, simulation bridge. |
 | [ArtificialIntelligence](https://github.com/OuluBSD/ArtificialIntelligence) | Classical AI: search, planners, reasoning engines. |
 | [SuperIntelligence](https://github.com/OuluBSD/SuperIntelligence) | LLM runtime, SweAgent, prompting chains, agent architectures. |
+| [ComputerVision](https://github.com/OuluBSD/ComputerVision) | Real-time computer vision and stereo camera calibration. |
 | [ConvNetCpp](https://github.com/OuluLinux/ConvNetCpp) | ConvNetJS neural networks in U++. |
 | [Shaders](https://github.com/OuluBSD/Shaders) | Node-based shader pipelines, ShaderToy GLSL effects and browser. |
 | [ProtoVM](https://github.com/OuluBSD/ProtoVM) | Digital logic simulation. |
@@ -89,7 +90,7 @@ Upstream U++ itself is <https://github.com/ultimatepp/ultimatepp>.
 UppBootstrap <- UppBuilder <- BazaarCore <- (every library and application)
 
 BazaarCore <- VFS, SoftScript, BasicHtmlRenderer, SoftAudio, SoftVideo
-UppGeometry <- SoftGraphics, SoftPhys, Gubo, Scene3D
+UppGeometry <- SoftGraphics, SoftPhys, Gubo, Scene3D, ComputerVision
 SoftScript  <- VisualScript, Aria, ArtificialIntelligence
 VFS         <- SuperIntelligence, ArtificialIntelligence, UppDesktop
 SuperIntelligence <- IDE, SkylarkManager
