@@ -30,13 +30,23 @@ Upstream U++ itself is <https://github.com/ultimatepp/ultimatepp>.
 |---|---|
 | [BazaarCore](https://github.com/OuluBSD/BazaarCore) | Pristine upstream U++ plus thin patches (`patches/*.patch`, staged by UppBuilder), `Core/Ext`, and foundation packages: Docking, Terminal, PtyProcess, PlotCtrl/PlotLib, Ftp, DropGrid, debuggers, TUI backend, VirtualGui, NetDpy, AMP, Manager, Turtle, Skylark. |
 
+### 1b. Optional 3D layer
+
+| Repository | What it is |
+|---|---|
+| [UppGeometry](https://github.com/OuluBSD/UppGeometry) | All 3D code: 3D math primitives and cuboid/volume types, spatial trees, cameras, meshes, model pipelines, recorded drawing (`Draw/ProgDraw`). |
+
+UppGeometry sits beside BazaarCore rather than above every library: a build adds it only when
+it uses 3D (`uppbuilder --uppgeometry <dir>` or `-a <dir>/uppsrc`), and default builds do not.
+It builds on BazaarCore; BazaarCore never depends on it. New 3D code goes to UppGeometry, not
+BazaarCore. (Moving the remaining 3D code out of BazaarCore is in progress.)
+
 ### 2. Libraries
 
 | Repository | What it is |
 |---|---|
 | [VFS](https://github.com/OuluBSD/VFS) | Hierarchical virtual filesystem, typed node AST, workbench tree template. |
 | [SoftScript](https://github.com/OuluBSD/SoftScript) | Multi-language bytecode VM, Python/JS dialects, script runtime. |
-| [UppGeometry](https://github.com/OuluBSD/UppGeometry) | 3D math primitives, spatial trees, cameras, meshes, model pipelines. |
 | [SoftGraphics](https://github.com/OuluBSD/SoftGraphics) | CPU software rasterizer and virtual graphics device. |
 | [SoftPhys](https://github.com/OuluBSD/SoftPhys) | Software physics: cloth, particles, rigid bodies, joints. |
 | [SoftAudio](https://github.com/OuluBSD/SoftAudio) | Sound playback, physical-modeling synthesis, instruments, MIDI, sound controls. |
@@ -92,11 +102,11 @@ Upstream U++ itself is <https://github.com/ultimatepp/ultimatepp>.
 UppBootstrap <- UppBuilder <- BazaarCore <- (every library and application)
 
 BazaarCore <- VFS, SoftScript, BasicHtmlRenderer, SoftAudio, SoftVideo
-UppGeometry <- SoftGraphics, SoftPhys, Gubo, Scene3D, ComputerVision
+BazaarCore <- UppGeometry   (optional 3D layer; BazaarCore never depends on it)
+UppGeometry <- SoftGraphics, SoftPhys, Gubo, Scene3D, ComputerVision, UppXR
 SoftScript  <- VisualScript, Aria, ArtificialIntelligence
 VFS         <- SuperIntelligence, ArtificialIntelligence, UppDesktop
 SuperIntelligence <- IDE, SkylarkManager
-UppXR <- UppGeometry, SoftPhys, Scene3D, ComputerVision
 Eon <- SoftAudio, VFS, UppGeometry, Gubo, Scene3D, VisualScript (uses)
 UppGame <- CardGameCore, Eon, Scene3D, SoftAudio, UppGeometry, VisualScript (uses)
 ```
