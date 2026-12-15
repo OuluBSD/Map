@@ -57,6 +57,7 @@ Upstream U++ itself is <https://github.com/ultimatepp/ultimatepp>.
 |---|---|
 | [Eon](https://github.com/OuluBSD/Eon) | ECS runtime, reactive dataflow engine, script DSL, visual node studio. |
 | [Scene3D](https://github.com/OuluBSD/Scene3D) | 3D scene graph, skeletal animation, map IO, modeling application. |
+| [UppXR](https://github.com/OuluBSD/UppXR) | VR/XR runtime, HMD drivers, 3D spatial GUI, headset calibration, Android XRServer. |
 | [Gubo](https://github.com/OuluBSD/Gubo) | Procedural voxel and block engine. |
 | [UppGame](https://github.com/OuluBSD/UppGame) | Game engines, platformers, launchers, adventure engine. |
 | [VisualScript](https://github.com/OuluBSD/VisualScript) | Visual form designer and script IDE studio. |
@@ -95,6 +96,7 @@ UppGeometry <- SoftGraphics, SoftPhys, Gubo, Scene3D, ComputerVision
 SoftScript  <- VisualScript, Aria, ArtificialIntelligence
 VFS         <- SuperIntelligence, ArtificialIntelligence, UppDesktop
 SuperIntelligence <- IDE, SkylarkManager
+UppXR <- UppGeometry, SoftPhys, Scene3D, ComputerVision
 Eon <- SoftAudio, VFS, UppGeometry, Gubo, Scene3D, VisualScript (uses)
 UppGame <- CardGameCore, Eon, Scene3D, SoftAudio, UppGeometry, VisualScript (uses)
 ```
