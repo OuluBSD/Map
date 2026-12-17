@@ -34,12 +34,14 @@ Upstream U++ itself is <https://github.com/ultimatepp/ultimatepp>.
 
 | Repository | What it is |
 |---|---|
-| [UppGeometry](https://github.com/OuluBSD/UppGeometry) | All 3D code: 3D math primitives and cuboid/volume types, spatial trees, cameras, meshes, model pipelines, recorded drawing (`Draw/ProgDraw`). |
+| [UppGeometry](https://github.com/OuluBSD/UppGeometry) | All 3D code: 3D math primitives and cuboid/volume types, spatial trees, cameras, meshes, model pipelines, recorded drawing (`Draw/ProgDraw`), and the optional SDL2/OpenGL `SDL2GUI3D` CtrlCore backend. |
 
 UppGeometry sits beside BazaarCore rather than above every library: a build adds it only when
 it uses 3D (`uppbuilder --uppgeometry <dir>` or `-a <dir>/uppsrc`), and default builds do not.
-It builds on BazaarCore; BazaarCore never depends on it. New 3D code goes to UppGeometry, not
-BazaarCore. (Moving the remaining 3D code out of BazaarCore is in progress.)
+It builds on BazaarCore. The only reverse reference is a flag-gated CtrlCore hook for the
+optional `SDL2GUI3D` backend, enabled only when the UppGeometry assembly is selected. New 3D
+code goes to UppGeometry, not BazaarCore. (Moving the remaining 3D code out of BazaarCore is
+in progress.)
 
 ### 2. Libraries
 
@@ -121,7 +123,7 @@ important. The full scales and rules are in `OuluBSD/BazaarCore` `AGENTS.md`, se
 UppBootstrap <- UppBuilder <- BazaarCore <- (every library and application)
 
 BazaarCore <- VFS, SoftScript, BasicHtmlRenderer, SoftAudio, SoftVideo
-BazaarCore <- UppGeometry   (optional 3D layer; BazaarCore never depends on it)
+BazaarCore <- UppGeometry   (optional 3D layer; default builds do not add it; SDL2GUI3D requires it)
 UppGeometry <- SoftGraphics, SoftPhys, Gubo, Scene3D, ComputerVision, UppXR
 SoftScript  <- VisualScript, Aria, ArtificialIntelligence
 VFS         <- SuperIntelligence, ArtificialIntelligence, UppDesktop
