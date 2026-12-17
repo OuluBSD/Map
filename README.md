@@ -83,6 +83,25 @@ BazaarCore. (Moving the remaining 3D code out of BazaarCore is in progress.)
 |---|---|
 | [UppSkillz](https://github.com/OuluBSD/UppSkillz) | Curated, reviewed U++ and Skylark procedures (skills) for people and AI agents. |
 
+## Products inside repositories (incomplete index)
+
+End-user programs, games, and developer or power-user tools that live inside a repository
+rather than as their own repository. Library features (widgets, packages) are not listed here.
+This index is incomplete and has no roadmap yet; the repository's own README is the reference.
+
+Some programs are one source tree built twice: as a cross-platform GUI window and as a terminal (TUI) program. The same layout and controls run in both, with mainconfigs `GUI` and `GUI TUI`. Screenshots will be added later.
+
+| Product | Category | Repository and path | Status |
+|---|---|---|---|
+| TuiCommander | Power-user tool (file manager) | [BazaarCore](https://github.com/OuluBSD/BazaarCore) `examples/TUI/TuiCommander` | Working two-pane file manager in the Midnight Commander style. One source for GUI and terminal (TUI) builds. |
+| Manager app (GUI/TUI) | Developer tool (project tracker) | [BazaarCore](https://github.com/OuluBSD/BazaarCore) `examples/ManagerApp` | Work in progress. One source with `GUI` and `GUI TUI` mainconfigs: a folder-style view of organisations, repositories, phases, packages and tasks, with quick edits. Both builds compile. |
+
+## Work priority
+
+Open work across repositories is ordered by a shared score: urgency (how soon the task matters)
+plus strategy (how much the project matters to the owner's goals). Both are 1-5, and 1 is most
+important. The full scales and rules are in `OuluBSD/BazaarCore` `AGENTS.md`, section "Task priority".
+
 ### Other public OuluLinux repositories
 
 | Repository | What it is |
