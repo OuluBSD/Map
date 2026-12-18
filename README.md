@@ -78,6 +78,7 @@ in progress.)
 | [SkylarkManager](https://github.com/OuluBSD/SkylarkManager) | Skylark web application and REST server for project/task management. |
 | [Aria](https://github.com/OuluBSD/Aria) | Browser automation, WebDriver and scraping suite. |
 | [AgentIPC](https://github.com/OuluLinux/AgentIPC) | Channel message board and mesh for AI agents across machines. |
+| [GnuSima](https://github.com/OuluLinux/GnuSima) | SiMA (psychoanalytic decision unit) and the ARSIN simulator in U++. Work in progress: psychic apparatus and GUI are not built yet. Depends on BazaarCore only. |
 
 ### Knowledge
 
@@ -123,6 +124,7 @@ important. The full scales and rules are in `OuluBSD/BazaarCore` `AGENTS.md`, se
 UppBootstrap <- UppBuilder <- BazaarCore <- (every library and application)
 
 BazaarCore <- VFS, SoftScript, BasicHtmlRenderer, SoftAudio, SoftVideo
+BazaarCore <- GnuSima
 BazaarCore <- UppGeometry   (optional 3D layer; default builds do not add it; SDL2GUI3D requires it)
 UppGeometry <- SoftGraphics, SoftPhys, Gubo, Scene3D, ComputerVision, UppXR
 SoftScript  <- VisualScript, Aria, ArtificialIntelligence
