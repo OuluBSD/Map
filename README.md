@@ -79,6 +79,7 @@ in progress.)
 | [Aria](https://github.com/OuluBSD/Aria) | Browser automation, WebDriver and scraping suite. |
 | [AgentIPC](https://github.com/OuluLinux/AgentIPC) | Channel message board and mesh for AI agents across machines. |
 | [GnuSima](https://github.com/OuluLinux/GnuSima) | SiMA (psychoanalytic decision unit) and the ARSIN simulator in U++. Work in progress: psychic apparatus and GUI are not built yet. Depends on BazaarCore only. |
+| [MindTheGame](https://github.com/OuluLinux/MindTheGame) | All-ages movement puzzle adventure for keyboard and EEG input, in C++ with Ultimate++. |
 
 ### Knowledge
 
